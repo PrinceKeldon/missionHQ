@@ -17,8 +17,8 @@ const BUDGET_OPTIONS = [
 
 function Field({ label, children }) {
   return (
-    <div className="mb-5">
-      <label className="block text-xs uppercase tracking-widest mb-2" style={{ color: "#8B92A0" }}>
+    <div>
+      <label className="block text-xs lg:text-sm font-semibold uppercase tracking-widest mb-2.5 lg:mb-3.5" style={{ color: "#8B92A0" }}>
         {label}
       </label>
       {children}
@@ -36,7 +36,7 @@ function PillGroup({ options, value, onChange }) {
             key={o.key}
             type="button"
             onClick={() => onChange(o.key)}
-            className="rounded-full px-3.5 py-1.5 text-sm border transition"
+            className="rounded-full px-4 lg:px-5 py-2 lg:py-2.5 text-[15px] lg:text-base font-medium border transition"
             style={{
               borderColor: active ? "#E8A33D" : "#2B323C",
               background: active ? "rgba(232,163,61,0.12)" : "transparent",
@@ -115,7 +115,7 @@ export default function ClientIntake() {
           >
             Got it — we're on it
           </h1>
-          <p className="text-sm leading-relaxed mb-8" style={{ color: "#8B92A0" }}>
+        <p className="text-[15px] leading-relaxed mb-9" style={{ color: "#8B92A0" }}>
             One of us will read this properly and scope out what it would actually take to fix —
             timeline, cost, the works. You'll hear back at <span style={{ color: "#EDEAE3" }}>{email}</span> within
             one business day. No call required unless you want one.
@@ -143,66 +143,68 @@ export default function ClientIntake() {
   }
 
   return (
-    <div className="min-h-screen w-full flex justify-center" style={{ background: "#14181D", fontFamily: "'Inter', sans-serif" }}>
-      <div className="w-full max-w-lg px-6 py-14">
+    <div className="min-h-screen w-full flex items-center justify-center overflow-y-auto" style={{ background: "#14181D", fontFamily: "'Inter', sans-serif" }}>
+      <div className="w-full max-w-2xl px-6 lg:px-0 py-16 lg:py-24">
         <div className="flex items-center gap-2 mb-6" style={{ color: "#8B92A0" }}>
           <ShieldCheck size={15} />
           <span className="text-xs tracking-wide">MissionHQ</span>
         </div>
 
         <h1
-          className="text-3xl leading-tight mb-3"
+          className="text-4xl lg:text-6xl leading-tight mb-5 lg:mb-6"
           style={{ fontFamily: "'Big Shoulders Display', sans-serif", fontWeight: 700, color: "#EDEAE3" }}
         >
           What's costing you time, money, or sleep right now?
         </h1>
-        <p className="text-sm leading-relaxed mb-8" style={{ color: "#8B92A0" }}>
+        <p className="text-[15px] lg:text-lg leading-relaxed mb-9 lg:mb-12" style={{ color: "#8B92A0" }}>
           Don't worry about describing a "project." Just tell us the problem, in your own words —
           we'll turn it into a plan.
         </p>
 
-        <Field label="The problem">
-          <textarea
-            value={problem}
-            onChange={(e) => setProblem(e.target.value)}
-            rows={4}
-            placeholder="e.g. We miss calls after 6pm and lose bookings to competitors who answer faster."
-            className="w-full rounded-md p-3 text-sm outline-none resize-none"
-            style={inputStyle}
-          />
-        </Field>
-
-        <div className="grid grid-cols-2 gap-4">
-          <Field label="Your business">
-            <input
-              value={business}
-              onChange={(e) => setBusiness(e.target.value)}
-              placeholder="Company or your name"
-              className="w-full rounded-md p-2.5 text-sm outline-none"
+        <div className="space-y-8 lg:space-y-11">
+          <Field label="The problem">
+            <textarea
+              value={problem}
+              onChange={(e) => setProblem(e.target.value)}
+              rows={4}
+              placeholder="e.g. We miss calls after 6pm and lose bookings to competitors who answer faster."
+              className="w-full rounded-md p-3.5 lg:p-5 text-[15px] lg:text-lg outline-none resize-none"
               style={inputStyle}
             />
           </Field>
-          <Field label="Email">
-            <input
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@company.com"
-              className="w-full rounded-md p-2.5 text-sm outline-none"
-              style={inputStyle}
-            />
+
+          <div className="grid grid-cols-2 gap-4 lg:gap-6">
+            <Field label="Your business">
+              <input
+                value={business}
+                onChange={(e) => setBusiness(e.target.value)}
+                placeholder="Company or your name"
+                className="w-full rounded-md p-3 lg:p-4 text-[15px] lg:text-lg outline-none"
+                style={inputStyle}
+              />
+            </Field>
+            <Field label="Email">
+              <input
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@company.com"
+                className="w-full rounded-md p-3 lg:p-4 text-[15px] lg:text-lg outline-none"
+                style={inputStyle}
+              />
+            </Field>
+          </div>
+
+          <Field label="How soon does this need to be fixed?">
+            <PillGroup options={URGENCY_OPTIONS} value={urgency} onChange={setUrgency} />
+          </Field>
+
+          <Field label="Rough budget in mind (helps us scope realistically)">
+            <PillGroup options={BUDGET_OPTIONS} value={budget} onChange={setBudget} />
           </Field>
         </div>
 
-        <Field label="How soon does this need to be fixed?">
-          <PillGroup options={URGENCY_OPTIONS} value={urgency} onChange={setUrgency} />
-        </Field>
-
-        <Field label="Rough budget in mind (helps us scope realistically)">
-          <PillGroup options={BUDGET_OPTIONS} value={budget} onChange={setBudget} />
-        </Field>
-
         {error && (
-          <div className="text-sm mb-4" style={{ color: "#C1543C" }}>
+          <div className="text-sm mt-6" style={{ color: "#C1543C" }}>
             {error}
           </div>
         )}
@@ -210,7 +212,7 @@ export default function ClientIntake() {
         <button
           disabled={!canSubmit || submitting}
           onClick={handleSubmit}
-          className="w-full rounded-md py-3 text-sm font-medium flex items-center justify-center gap-2 transition hover:brightness-110 mt-2 mb-8"
+          className="w-full rounded-md py-3.5 lg:py-5 text-[15px] lg:text-lg font-semibold flex items-center justify-center gap-2 transition hover:brightness-110 mt-10 lg:mt-14"
           style={{
             background: canSubmit && !submitting ? "#E8A33D" : "#2B323C",
             color: canSubmit && !submitting ? "#14181D" : "#556070",
@@ -220,18 +222,18 @@ export default function ClientIntake() {
           {submitting ? "Sending…" : "Send this to us"} {!submitting && <ArrowRight size={15} />}
         </button>
 
-        <div className="grid grid-cols-3 gap-3 text-center">
-          <div className="flex flex-col items-center gap-1.5">
-            <Clock3 size={16} color="#8B92A0" />
-            <span className="text-xs leading-tight" style={{ color: "#8B92A0" }}>Reply within 1 business day</span>
+        <div className="grid grid-cols-3 gap-3 lg:gap-6 text-center mt-10 lg:mt-14">
+          <div className="flex flex-col items-center gap-1.5 lg:gap-2.5">
+            <Clock3 size={16} className="lg:w-5 lg:h-5" color="#8B92A0" />
+            <span className="text-xs lg:text-sm leading-tight" style={{ color: "#8B92A0" }}>Reply within 1 business day</span>
           </div>
-          <div className="flex flex-col items-center gap-1.5">
-            <MessageSquareText size={16} color="#8B92A0" />
-            <span className="text-xs leading-tight" style={{ color: "#8B92A0" }}>Plain-language scope, not jargon</span>
+          <div className="flex flex-col items-center gap-1.5 lg:gap-2.5">
+            <MessageSquareText size={16} className="lg:w-5 lg:h-5" color="#8B92A0" />
+            <span className="text-xs lg:text-sm leading-tight" style={{ color: "#8B92A0" }}>Plain-language scope, not jargon</span>
           </div>
-          <div className="flex flex-col items-center gap-1.5">
-            <ShieldCheck size={16} color="#8B92A0" />
-            <span className="text-xs leading-tight" style={{ color: "#8B92A0" }}>You approve before we build</span>
+          <div className="flex flex-col items-center gap-1.5 lg:gap-2.5">
+            <ShieldCheck size={16} className="lg:w-5 lg:h-5" color="#8B92A0" />
+            <span className="text-xs lg:text-sm leading-tight" style={{ color: "#8B92A0" }}>You approve before we build</span>
           </div>
         </div>
       </div>

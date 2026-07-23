@@ -142,7 +142,7 @@ export default function ClientMissionView() {
   const isDone = mission.phase === "accepted";
 
   return (
-    <div className="min-h-screen w-full flex justify-center" style={{ background: "#14181D", fontFamily: "'Inter', sans-serif" }}>
+    <div className="min-h-screen w-full flex items-center justify-center" style={{ background: "#14181D", fontFamily: "'Inter', sans-serif" }}>
       <div className="w-full max-w-xl px-6 py-14">
         <div className="flex items-center gap-2 mb-8" style={{ color: "#8B92A0" }}>
           <ShieldCheck size={15} />
